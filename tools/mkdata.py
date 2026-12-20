@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack the extracted Amiga Monkey Island files into the scarmvm engine data directory.
+"""Pack the extracted Amiga Monkey Island files into the ScarmVM engine data directory.
 
   mkdata.py <extracted-amiga-dir> <outdir> [--lift N]
 

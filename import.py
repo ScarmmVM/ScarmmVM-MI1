@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Import Monkey Island 1 from your own Amiga disk images and package it for scarmvm on RISC OS.
+"""Import Monkey Island 1 from your own Amiga disk images and package it for ScarmVM on RISC OS.
 
   python3 import.py --engine DIR [--out DIR] [--format F|E] disk1.adf disk2.adf disk3.adf disk4.adf
 
   --engine  folder holding the scarmvm engine binaries scarmvm,ff8 and Installer,ff8
-            (a scarmvm release, or the build/ folder of a scarmvm checkout)
+            (a ScarmVM release, or the build/ folder of a scarmvm checkout)
   --out     where to write everything (default: ./out)
   --format  F = 1.6 MB HD install floppies (default), E = 800K DD floppies
 
@@ -75,7 +75,7 @@ def main():
     a = ap.parse_args()
     for f in ('scarmvm,ff8', 'Installer,ff8'):
         if not os.path.exists(os.path.join(a.engine, f)):
-            sys.exit(f'{a.engine}: {f} not found (build scarmvm or download a release first)')
+            sys.exit(f'{a.engine}: {f} not found (build ScarmVM or download a release first)')
 
     print('Reading disk images')
     with tempfile.TemporaryDirectory() as tmp:

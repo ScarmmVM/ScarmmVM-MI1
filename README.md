@@ -1,7 +1,7 @@
-# scarmvm-mi1
+# ScarmVM-mi1
 
 Play **The Secret of Monkey Island** on a 32-bit Acorn (A3020, A3000, A5000…) or in an Acorn
-emulator, using [scarmvm](https://github.com/scarmvm/scarmvm) and **your own Amiga copy of the game**.
+emulator, using [ScarmVM](https://github.com/scarmvm/scarmvm) and **your own Amiga copy of the game**.
 
 This tool reads the four Amiga disk images and converts the game for RISC OS. The graphics
 are pre-converted for VIDC, so the ARM250 does as little work as possible. It produces:
@@ -28,7 +28,7 @@ gw read --format amiga.amigados monkey1.adf      # then disks 2, 3 and 4
 An Amiga with a transfer tool works too. So does any other flux reader that writes ADFs.
 
 **The engine.** The two scarmvm binaries `scarmvm,ff8` and `Installer,ff8`. Either download
-them from a scarmvm release, or build them:
+them from a ScarmVM release, or build them:
 
 ```sh
 git clone https://github.com/scarmvm/scarmvm && cd scarmvm

@@ -18,11 +18,11 @@ from acorn.adfs_read import Reader
 
 APP = '!Monkey'
 
-RUN = (b'| Monkey Island for the A3020, running on scarmvm. F5 = save/load menu, Ctrl-Q quits.\n'
+RUN = (b'| Monkey Island for the A3020, running on ScarmVM. F5 = save/load menu, Ctrl-Q quits.\n'
        b'Set Monkey$Dir <Obey$Dir>\n'
        b'WimpSlot -min 2500K -max 2500K\n'
        b'Run <Monkey$Dir>.scarmvm <Monkey$Dir>.Data\n')
-INSTALL = (b'| Install Monkey Island (scarmvm) onto the hard disc. Optional argument: destination.\n'
+INSTALL = (b'| Install Monkey Island (ScarmVM) onto the hard disc. Optional argument: destination.\n'
            b'WimpSlot -min 600K -max 600K\n'
            b'Run <Obey$Dir>.Installer %*0\n')
 
