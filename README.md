@@ -167,6 +167,10 @@ command line (F12):
 | 901–920 | Part I: each screen of the forest |
 | other numbers | that room (by number), with Guybrush in it |
 
+Or import with `--jumps`: `!Monkey` then holds a `Jumps` folder (Shift-double-click `!Monkey`
+to open it) with an Obey file for each point (Bar, Kitchen, Bridge, Forest, Treasure, Ship,
+Galley, Jungle, Hut, Beach, MonkeyHead, Cliffs, Church). Double-click one to start there.
+
 These skip the intro and set up only what each test point needs, so the game state after a
 jump is not always consistent. Save before experimenting.
 

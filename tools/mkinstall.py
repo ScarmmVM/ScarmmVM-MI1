@@ -35,7 +35,32 @@ INSTALL = (b'| Install Monkey Island (ScarmmVM) onto the hard disc. Optional arg
            b'Run <Obey$Dir>.Installer %*0\n')
 
 
-def app_items(datadir, enginedir, display='4:3'):
+# Start-up jump codes (the LucasArts testers' codes; see the README), as Obey files in
+# !Monkey.Jumps. Names fit RISC OS 3.10's 10-character limit.
+JUMPS = [
+    ('Bar',        666,  'Part I, the SCUMM Bar'),
+    ('Kitchen',    41,   'Part I, the SCUMM Bar kitchen (room 41)'),
+    ('Bridge',     555,  'Part I, the bridge'),
+    ('Forest',     901,  'Part I, the first forest screen'),
+    ('Treasure',   800,  'Part I, the treasure'),
+    ('Ship',       2222, 'Part II, on the ship'),
+    ('Galley',     2221, "Part II, the ship's galley"),
+    ('Jungle',     4444, 'Part III, the jungle on Monkey Island'),
+    ('Hut',        5555, "Part III, the cannibals' hut"),
+    ('Beach',      7777, 'Part III, the beach'),
+    ('MonkeyHead', 6666, 'Part III, the giant monkey head'),
+    ('Cliffs',     8888, 'Part IV, the cliffs'),
+    ('Church',     8989, 'Part IV, the church'),
+]
+
+
+def jump_file(code, what):
+    return (f'| Start Monkey Island at {what} (start-up code {code}).\n'
+            '| Only what that point needs is set up: save before experimenting.\n'
+            f'Run <Obey$Dir>.^.!Run {code}\n').encode()
+
+
+def app_items(datadir, enginedir, display='4:3', jumps=False):
     """Everything inside the application: (path components, bytes, filetype), app files first."""
     def rd(*p): return open(os.path.join(*p), 'rb').read()
     items = [(['!Run'], run_file(display), 0xFEB), (['scarmmvm'], rd(enginedir, 'scarmmvm,ff8'), 0xFF8)]
@@ -47,6 +72,8 @@ def app_items(datadir, enginedir, display='4:3'):
     for dec in sorted(os.listdir(os.path.join(datadir, 'Rooms')), key=lambda d: int(d[1:])):
         for name in sorted(os.listdir(os.path.join(datadir, 'Rooms', dec))):
             items.append((['Data', 'Rooms', dec, name], rd(datadir, 'Rooms', dec, name), 0xFFD))
+    if jumps:       # last, so they fill the space left on the final install floppy
+        items += [(['Jumps', name], jump_file(code, what), 0xFEB) for name, code, what in JUMPS]
     return items
 
 
