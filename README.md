@@ -197,8 +197,9 @@ ScummVM, that check is skipped.
 - **The importer says a file is missing, or doesn't recognise a disk**: check that the
   image is an 880K Amiga ADF (901,120 bytes) and reads cleanly. Bad sectors from a worn
   floppy are the usual cause, so try reading it again.
-- **No sound / sound stutters**: `*Set ScarmmVM$NoSound 1` before running turns sound off.
-  Please report it.
+- **No sound / sound stutters**: please report it. As a stop-gap, `*Set ScarmmVM$NoSound 1`
+  before running turns sound off, but the game loses a lot without its music, so this is
+  only a workaround.
 - **Colours look too dark or washed out**: dark scenes nearly black means the display
   crushes the darkest levels (Arculator does): import again with `--lift 3`. Washed-out
   browns mean the lift is on but not needed: import without it. VIDC's 256-colour mode can't
@@ -234,6 +235,10 @@ These tools need data extracted from the game, e.g. `python3 tools/adfextract.py
 
 *The Secret of Monkey Island* was created by **Ron Gilbert** at Lucasfilm Games, with Tim
 Schafer and Dave Grossman. This tool only converts the copy of the game you own.
+
+The music was composed by **Michael Land**, with **Barney Jones** and **Andy Newell** of
+earwax productions and **Patric Mundy**. The Amiga version's sounds and music, which
+ScarmmVM plays, are by **Chris Hülsbeck** and **Rudolf Stember** of Rainbow Arts.
 
 GNU General Public License, version 3 or later (see `LICENSE`). Parts of the data reader
 follow ScummVM's SCUMM engine, such as the Amiga fixed palette.
