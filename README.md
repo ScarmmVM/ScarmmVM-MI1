@@ -134,10 +134,11 @@ Otherwise set them by hand, e.g. `*SetType !Run Obey` and `*SetType scarmvm Abso
 | Escape | Skip a cutscene (when the game allows it) |
 | `.` | Skip the current line of dialogue |
 | F5 | Save / load / quit menu (saves go in `!Monkey.Data.Saves`) |
+| F10 | Show / hide the performance numbers at the top of the screen |
 | Ctrl-Q | Quit to RISC OS at once |
 
-The numbers at the top of the screen are frames per second and timings. The game runs at
-up to 10 frames per second.
+F10 shows frames per second and timings at the top of the screen. The game runs at up to
+10 frames per second.
 
 Copy protection: the Amiga version asks Dial-A-Pirate questions at the start. As in
 ScummVM, that check is skipped.
