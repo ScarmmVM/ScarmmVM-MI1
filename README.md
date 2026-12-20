@@ -3,6 +3,10 @@
 Play **The Secret of Monkey Island** on a 32-bit Acorn (A3020, A3000, A5000…) or in an Acorn
 emulator, using [ScarmmVM](https://github.com/ScarmmVM/ScarmmVM) and **your own Amiga copy of the game**.
 
+[![ScarmmVM running The Secret of Monkey Island on a real Acorn A3020 (YouTube)](https://img.youtube.com/vi/GjBecCQ_YKo/maxresdefault.jpg)](https://www.youtube.com/watch?v=GjBecCQ_YKo)
+
+*The first run on real hardware: an A3020 on an LCD monitor ([watch on YouTube](https://www.youtube.com/watch?v=GjBecCQ_YKo)).*
+
 This tool reads the four Amiga disk images and converts the game for RISC OS. The graphics
 are pre-converted for VIDC, so the ARM250 does as little work as possible. It produces:
 
