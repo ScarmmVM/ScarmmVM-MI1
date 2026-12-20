@@ -144,6 +144,31 @@ Otherwise set them by hand, e.g. `*SetType !Run Obey` and `*SetType scarmvm Abso
 F10 shows frames per second and timings at the top of the screen. The game runs at up to
 10 frames per second.
 
+### Jumping to a later point (for testing)
+
+The game has the start-up codes LucasArts' testers used. Give one when starting it, from the
+command line (F12):
+
+```
+*Run ADFS::4.$.!Monkey 2222
+```
+
+| Code | Starts at |
+|---|---|
+| 1111, 2222, 3333 | Part II, on the ship (different inventories) |
+| 2221 | Part II, the ship's galley |
+| 4444 | Part III, the jungle on Monkey Island |
+| 5555 | Part III, the cannibals' hut |
+| 6565, 7777 | Part III, the beach |
+| 6666 | Part III, the giant monkey head |
+| 8888, 8989 | Part IV, the cliffs / the church |
+| 666, 555, 800 | Part I: the SCUMM Bar, the bridge, the treasure |
+| 901–920 | Part I: each screen of the forest |
+| other numbers | that room (by number), with Guybrush in it |
+
+These skip the intro and set up only what each test point needs, so the game state after a
+jump is not always consistent. Save before experimenting.
+
 Copy protection: the Amiga version asks Dial-A-Pirate questions at the start. As in
 ScummVM, that check is skipped.
 
