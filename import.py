@@ -7,6 +7,8 @@
             (a ScarmVM release, or the build/ folder of a scarmvm checkout)
   --out     where to write everything (default: ./out)
   --format  F = 1.6 MB HD install floppies (default), E = 800K DD floppies
+  --display 4:3|5:4|Letterbox|13  screen shape on VGA monitors and LCDs (default 4:3; use 5:4
+            for 1280x1024 panels). Written into !Monkey.!Run, where it can be changed later.
   --lift N  brighten dark colours (N = 0-3). Default 0 = true colours, for real machines;
             use 3 for Arculator, which shows the darkest colour levels as black
 
@@ -73,6 +75,9 @@ def main():
     ap.add_argument('--engine', required=True, help='folder with scarmvm,ff8 and Installer,ff8')
     ap.add_argument('--out', default='out')
     ap.add_argument('--format', choices=['F', 'E'], default='F')
+    ap.add_argument('--display', default='4:3', choices=mkinstall.DISPLAYS,
+                    help="screen shape on VGA monitors and LCDs (default 4:3; 5:4 for 1280x1024 panels); "
+                         "sets ScarmVM$Display in !Run")
     ap.add_argument('--lift', type=int, default=None, choices=range(4),
                     help='brighten dark colours for Arculator, which shows the darkest levels as black (3 suits it); default 0 = true colours, for real hardware')
     a = ap.parse_args()
@@ -89,7 +94,7 @@ def main():
         mkdata.main(argv)
 
     print('Packaging for RISC OS')
-    items = mkinstall.app_items(data, a.engine)
+    items = mkinstall.app_items(data, a.engine, a.display)
     print('  application:', mkinstall.write_app(items, a.out))
     installer = open(os.path.join(a.engine, 'Installer,ff8'), 'rb').read()
     fmt = adfs.FORMAT_E if a.format == 'E' else adfs.FORMAT_F
