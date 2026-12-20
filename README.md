@@ -181,7 +181,16 @@ ScummVM, that check is skipped.
 
 These tools need data extracted from the game, e.g. `python3 tools/adfextract.py monkey1.adf ex/disk1`.
 
-## Licence
+## Thanks
+
+- **In memory of Chris Curry**, who co-founded Acorn Computers with Hermann Hauser.
+- **Sophie Wilson** and **Steve Furber**, who designed the ARM processor (and the BBC Micro
+  before it). ScarmVM runs on the ARM250 in the A3020, a descendant of their 1985 design.
+
+## Credits and licence
+
+*The Secret of Monkey Island* was created by **Ron Gilbert** at Lucasfilm Games, with Tim
+Schafer and Dave Grossman. This tool only converts the copy of the game you own.
 
 GNU General Public License, version 3 or later (see `LICENSE`). Parts of the data reader
 follow ScummVM's SCUMM engine, such as the Amiga fixed palette.
