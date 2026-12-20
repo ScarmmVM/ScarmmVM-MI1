@@ -1,0 +1,182 @@
+# scarmvm-mi1
+
+Play **The Secret of Monkey Island** on a 32-bit Acorn (A3020, A3000, A5000…) or in an Acorn
+emulator, using [scarmvm](https://github.com/scarmvm/scarmvm) and **your own Amiga copy of the game**.
+
+This tool reads the four Amiga disk images and converts the game for RISC OS. The graphics
+are pre-converted for VIDC, so the ARM250 does as little work as possible. It produces:
+
+- `!Monkey`: a ready-to-run RISC OS application;
+- ADFS **install floppies** that put `!Monkey` onto your hard disc.
+
+No game data is included here; everything is made from the disk images you supply.
+
+---
+
+## 1. What you need
+
+**The game.** The four Amiga disks of *The Secret of Monkey Island* as `.adf` images. The
+English release, version 1.2, is tested. Others may work, and the importer will tell you if
+it doesn't recognise your disks.
+
+To make images from real Amiga floppies with a [Greaseweazle](https://github.com/keirf/greaseweazle):
+
+```sh
+gw read --format amiga.amigados monkey1.adf      # then disks 2, 3 and 4
+```
+
+An Amiga with a transfer tool works too. So does any other flux reader that writes ADFs.
+
+**The engine.** The two scarmvm binaries `scarmvm,ff8` and `Installer,ff8`. Either download
+them from a scarmvm release, or build them:
+
+```sh
+git clone https://github.com/scarmvm/scarmvm && cd scarmvm
+docker build -t scarmvm-tc toolchain && ./tc make     # binaries land in build/
+```
+
+**A computer to run the importer on** (macOS, Linux or Windows) with Python 3.8 or later.
+No extra Python packages are needed.
+
+**The Acorn**, real or emulated:
+- RISC OS 3.1 or later
+- **4 MB of RAM**
+- about **3.2 MB free** on a hard disc (or HostFS in an emulator)
+
+## 2. Import the game
+
+```sh
+git clone https://github.com/scarmvm/scarmvm-mi1 && cd scarmvm-mi1
+python3 import.py --engine ../scarmvm/build  monkey1.adf monkey2.adf monkey3.adf monkey4.adf
+```
+
+The disk images can be given in any order. It takes about 30 seconds:
+
+```
+Reading disk images
+  monkey1.adf: disk 1 ("Monkey1")
+  ...
+Converting game data
+Packaging for RISC OS
+  application: out/!Monkey
+  out/disks/monkey1_f.adf: 41 files, 1499 KB
+  out/disks/monkey2_f.adf: 51 files, 1488 KB
+Done: 2 install floppies in out/disks
+```
+
+Options:
+- `--out DIR` writes somewhere other than `out/`.
+- `--format E` makes 800K double-density floppies (5 disks) for machines whose drive
+  can't read 1.6 MB HD disks. The A3020, A4000 and A5000 read HD disks. The A3000 and the
+  A300/A400 series need E format.
+
+Then follow **3a** for an emulator or **3b** for a real machine.
+
+## 3a. In an emulator (Arculator, RPCEmu…)
+
+Most emulators share a folder on your computer with RISC OS through **HostFS**.
+
+1. Copy the whole `out/!Monkey` folder into the emulator's HostFS folder. For Arculator,
+   that's the `hostfs` folder next to the program. Keep the `,feb` and `,ff8` endings on the
+   file names: HostFS uses them as RISC OS filetypes.
+2. Set up the emulated machine with an ARM250 or faster CPU, **4 MB RAM** and RISC OS 3.1x.
+   For Arculator, pick the A3020 or A5000 preset, or set the memory to 4 MB.
+3. In RISC OS, click the HostFS icon on the icon bar and double-click `!Monkey`.
+
+You need a RISC OS ROM image for the emulator. Use one dumped from your own machine.
+
+Alternatively, attach `out/disks/monkey1_f.adf` as the emulated floppy and install onto an
+emulated hard disc as in 3b.
+
+## 3b. On a real Acorn with a hard disc
+
+**Write the floppies.** With a Greaseweazle, using high-density disks (or `--format E` and
+DD disks):
+
+```sh
+gw write --format acorn.adfs.1600 out/disks/monkey1_f.adf
+gw write --format acorn.adfs.1600 out/disks/monkey2_f.adf
+# for E format:  gw write --format acorn.adfs.800 out/disks/monkey1_e.adf   (etc.)
+```
+
+Label them *Monkey1*, *Monkey2*… A disk formatted at 720K or 1.44M on a PC or Amiga can be
+reused: the write re-formats it. HD disks must not have the density hole taped over.
+
+Any other way of writing an ADF image to a floppy works too, such as an ADF writer on the
+Acorn, or a USB floppy emulator (Gotek) loaded with the images.
+
+**Install.** On the Acorn:
+
+1. Put *Monkey1* in the drive, open the floppy (click the drive icon) and double-click
+   **`!Install`**.
+2. Swap disks when asked. The installer copies everything to **`ADFS::4.$.!Monkey`**,
+   which is the IDE hard disc on an A3020, A4000 or A5000.
+3. When it says it has finished, open your hard disc and double-click `!Monkey`.
+
+For a different destination (another drive, a SCSI disc, a subdirectory), run the installer
+from the command line (F12) and name the destination:
+
+```
+*Run ADFS::0.$.!Install SCSI::4.$.Games.!Monkey
+```
+
+**Other transfer routes.** If your Acorn is on a network, or has a CF/SD card adaptor or a
+Zip drive, you can copy `out/!Monkey` across directly. The filetypes must survive the copy:
+`!Run` must be an Obey file (FEB) and `scarmvm` must be Absolute (FF8). Many tools read
+the `,xxx` filename endings and set the types for you (LanMan98 and SparkFS, for example).
+Otherwise set them by hand, e.g. `*SetType !Run Obey` and `*SetType scarmvm Absolute`.
+
+## 4. Playing
+
+| | |
+|---|---|
+| Mouse | As in the original game: pick a verb, then click on things |
+| Escape | Skip a cutscene (when the game allows it) |
+| `.` | Skip the current line of dialogue |
+| F5 | Save / load / quit menu (saves go in `!Monkey.Data.Saves`) |
+| Ctrl-Q | Quit to RISC OS at once |
+
+The numbers at the top of the screen are frames per second and timings. The game runs at
+up to 10 frames per second.
+
+Copy protection: the Amiga version asks Dial-A-Pirate questions at the start. As in
+ScummVM, that check is skipped.
+
+## Troubleshooting
+
+- **"Application needs at least 2500K"** or "No room": quit other applications, or
+  shrink the RAM disc and font cache in the Task Manager. The game needs 4 MB in total.
+- **The importer says a file is missing, or doesn't recognise a disk**: check that the
+  image is an 880K Amiga ADF (901,120 bytes) and reads cleanly. Bad sectors from a worn
+  floppy are the usual cause, so try reading it again.
+- **No sound / sound stutters**: `*Set ScarmVM$NoSound 1` before running turns sound off.
+  Please report it.
+- **Colours look too dark or washed out**: VIDC's 256-colour mode can't show the Amiga
+  palette exactly. Each room is fitted to the best 16 base colours at import time. The
+  fitting is being tuned; feedback from real monitors is very welcome.
+
+## For developers
+
+`tools/` holds the conversion code and some inspection tools:
+
+| | |
+|---|---|
+| `scumm/v4.py` | reader for SCUMM v4 data: index, rooms, objects, costumes, scripts |
+| `scumm/disasm.py`, `disasm.py` | script disassembler (`disasm.py stats`, `room N`, `global N`) |
+| `mkrooms.py`, `acorn/vidc.py` | room conversion and the VIDC palette fitting |
+| `mkdata.py` | builds the engine's `Data` directory |
+| `mkinstall.py` | builds `!Monkey` and the install floppies |
+| `acorn/adfs.py`, `acorn/adfs_read.py` | ADFS E/F (new map) floppy image writer and an independent reader that checks it |
+| `adfextract.py` | AmigaDOS ADF reader |
+| `dumprooms.py`, `dumpobjects.py`, `dumpcostume.py` | export graphics as PNG for inspection |
+
+These tools need data extracted from the game, e.g. `python3 tools/adfextract.py monkey1.adf ex/disk1`.
+
+## Licence
+
+GNU General Public License, version 3 or later (see `LICENSE`). Parts of the data reader
+follow ScummVM's SCUMM engine, such as the Amiga fixed palette.
+
+*Monkey Island* is a trademark of Lucasfilm Ltd. This is an independent project, not
+affiliated with or endorsed by Lucasfilm, LucasArts or Disney. It includes no game data:
+you need your own copy of the game.

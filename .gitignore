@@ -1,0 +1,11 @@
+out/
+__pycache__/
+# Never commit game data or disk images
+*.adf
+*.ADF
+*.scp
+*.img
+*.LFL
+*.lec
+*.LEC
+*.dat
