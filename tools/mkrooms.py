@@ -31,7 +31,16 @@ def convert(room, lift_level=DEFAULT_LIFT):
     counts = [0] * 32
     for p in pix:
         counts[p] += 1
-    total = len(pix)
+    # Object images count too: some rooms (the forest) are built entirely from objects
+    # over a black background, and objects like doors are on screen most of the time.
+    for o in room.objects():
+        try:
+            img = o.image()
+        except Exception:
+            img = None
+        for p in img or ():
+            counts[p] += 1
+    total = max(len(pix), sum(counts))
     weights = [FIXED_WEIGHT * total if i < 16 else counts[i] for i in range(32)]
     patterns, err = vidc.fit(pal, weights)
     m = vidc.mapping(pal, patterns)
