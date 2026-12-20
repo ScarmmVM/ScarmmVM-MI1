@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Import Monkey Island 1 from your own Amiga disk images and package it for ScarmVM on RISC OS.
+"""Import Monkey Island 1 from your own Amiga disk images and package it for ScarmmVM on RISC OS.
 
   python3 import.py --engine DIR [--out DIR] [--format F|E] disk1.adf disk2.adf disk3.adf disk4.adf
 
-  --engine  folder holding the scarmvm engine binaries scarmvm,ff8 and Installer,ff8
-            (a ScarmVM release, or the build/ folder of a scarmvm checkout)
+  --engine  folder holding the scarmmvm engine binaries scarmmvm,ff8 and Installer,ff8
+            (a ScarmmVM release, or the build/ folder of a scarmmvm checkout)
   --out     where to write everything (default: ./out)
   --format  F = 1.6 MB HD install floppies (default), E = 800K DD floppies
   --display 4:3|5:4|Letterbox|13  screen shape on VGA monitors and LCDs (default 4:3; use 5:4
@@ -72,18 +72,18 @@ def gather(adf_paths, dest):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('adf', nargs=4, help='the four Amiga disk images (.adf), any order')
-    ap.add_argument('--engine', required=True, help='folder with scarmvm,ff8 and Installer,ff8')
+    ap.add_argument('--engine', required=True, help='folder with scarmmvm,ff8 and Installer,ff8')
     ap.add_argument('--out', default='out')
     ap.add_argument('--format', choices=['F', 'E'], default='F')
     ap.add_argument('--display', default='4:3', choices=mkinstall.DISPLAYS,
                     help="screen shape on VGA monitors and LCDs (default 4:3; 5:4 for 1280x1024 panels); "
-                         "sets ScarmVM$Display in !Run")
+                         "sets ScarmmVM$Display in !Run")
     ap.add_argument('--lift', type=int, default=None, choices=range(4),
                     help='brighten dark colours for Arculator, which shows the darkest levels as black (3 suits it); default 0 = true colours, for real hardware')
     a = ap.parse_args()
-    for f in ('scarmvm,ff8', 'Installer,ff8'):
+    for f in ('scarmmvm,ff8', 'Installer,ff8'):
         if not os.path.exists(os.path.join(a.engine, f)):
-            sys.exit(f'{a.engine}: {f} not found (build ScarmVM or download a release first)')
+            sys.exit(f'{a.engine}: {f} not found (build ScarmmVM or download a release first)')
 
     print('Reading disk images')
     with tempfile.TemporaryDirectory() as tmp:

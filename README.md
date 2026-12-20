@@ -1,7 +1,7 @@
-# ScarmVM-mi1
+# ScarmmVM-mi1
 
 Play **The Secret of Monkey Island** on a 32-bit Acorn (A3020, A3000, A5000…) or in an Acorn
-emulator, using [ScarmVM](https://github.com/scarmvm/scarmvm) and **your own Amiga copy of the game**.
+emulator, using [ScarmmVM](https://github.com/scarmvm/scarmmvm) and **your own Amiga copy of the game**.
 
 This tool reads the four Amiga disk images and converts the game for RISC OS. The graphics
 are pre-converted for VIDC, so the ARM250 does as little work as possible. It produces:
@@ -27,12 +27,12 @@ gw read --format amiga.amigados monkey1.adf      # then disks 2, 3 and 4
 
 An Amiga with a transfer tool works too. So does any other flux reader that writes ADFs.
 
-**The engine.** The two scarmvm binaries `scarmvm,ff8` and `Installer,ff8`. Either download
-them from a ScarmVM release, or build them:
+**The engine.** The two scarmmvm binaries `scarmmvm,ff8` and `Installer,ff8`. Either download
+them from a ScarmmVM release, or build them:
 
 ```sh
-git clone https://github.com/scarmvm/scarmvm && cd scarmvm
-docker build -t scarmvm-tc toolchain && ./tc make     # binaries land in build/
+git clone https://github.com/scarmvm/scarmmvm && cd scarmmvm
+docker build -t scarmmvm-tc toolchain && ./tc make     # binaries land in build/
 ```
 
 **A computer to run the importer on** (macOS, Linux or Windows) with Python 3.8 or later.
@@ -46,8 +46,8 @@ No extra Python packages are needed.
 ## 2. Import the game
 
 ```sh
-git clone https://github.com/scarmvm/scarmvm-mi1 && cd scarmvm-mi1
-python3 import.py --engine ../scarmvm/build  monkey1.adf monkey2.adf monkey3.adf monkey4.adf
+git clone https://github.com/scarmvm/scarmmvm-mi1 && cd scarmmvm-mi1
+python3 import.py --engine ../scarmmvm/build  monkey1.adf monkey2.adf monkey3.adf monkey4.adf
 ```
 
 The disk images can be given in any order. It takes about 30 seconds:
@@ -126,9 +126,9 @@ from the command line (F12) and name the destination:
 
 **Other transfer routes.** If your Acorn is on a network, or has a CF/SD card adaptor or a
 Zip drive, you can copy `out/!Monkey` across directly. The filetypes must survive the copy:
-`!Run` must be an Obey file (FEB) and `scarmvm` must be Absolute (FF8). Many tools read
+`!Run` must be an Obey file (FEB) and `scarmmvm` must be Absolute (FF8). Many tools read
 the `,xxx` filename endings and set the types for you (LanMan98 and SparkFS, for example).
-Otherwise set them by hand, e.g. `*SetType !Run Obey` and `*SetType scarmvm Absolute`.
+Otherwise set them by hand, e.g. `*SetType !Run Obey` and `*SetType scarmmvm Absolute`.
 
 ## 4. Playing
 
@@ -179,7 +179,7 @@ ScummVM, that check is skipped.
 - **The importer says a file is missing, or doesn't recognise a disk**: check that the
   image is an 880K Amiga ADF (901,120 bytes) and reads cleanly. Bad sectors from a worn
   floppy are the usual cause, so try reading it again.
-- **No sound / sound stutters**: `*Set ScarmVM$NoSound 1` before running turns sound off.
+- **No sound / sound stutters**: `*Set ScarmmVM$NoSound 1` before running turns sound off.
   Please report it.
 - **Colours look too dark or washed out**: dark scenes nearly black means the display
   crushes the darkest levels (Arculator does): import again with `--lift 3`. Washed-out
@@ -210,7 +210,7 @@ These tools need data extracted from the game, e.g. `python3 tools/adfextract.py
 
 - **In memory of Chris Curry**, who co-founded Acorn Computers with Hermann Hauser.
 - **Sophie Wilson** and **Steve Furber**, who designed the ARM processor (and the BBC Micro
-  before it). ScarmVM runs on the ARM250 in the A3020, a descendant of their 1985 design.
+  before it). ScarmmVM runs on the ARM250 in the A3020, a descendant of their 1985 design.
 
 ## Credits and licence
 

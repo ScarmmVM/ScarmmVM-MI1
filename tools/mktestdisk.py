@@ -11,7 +11,7 @@ rooms = [int(a) for a in sys.argv[5:]] or [38, 33, 28, 1, 3, 25, 10]
 
 img = adfs.ADFSImage('ScarmTest', fmt=fmt)
 img.add_file(['roomview'], open(viewer, 'rb').read(), 0xFF8)
-img.add_file(['!RunRooms'], b'| Show Monkey Island rooms (ScarmVM test disc)\n'
+img.add_file(['!RunRooms'], b'| Show Monkey Island rooms (ScarmmVM test disc)\n'
                             b'Run <Obey$Dir>.roomview <Obey$Dir>\n', 0xFEB)
 for n in rooms:
     img.add_file(['Rooms', f'r{n:03d}'], open(os.path.join(rooms_dir, 'Rooms', f'r{n:03d},ffd'), 'rb').read())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package the converted game for RISC OS: an application folder and/or floppy install disks.
 
-  mkinstall.py <datadir from mkdata.py> <engine dir with scarmvm,ff8 and Installer,ff8> <outdir> [E|F]
+  mkinstall.py <datadir from mkdata.py> <engine dir with scarmmvm,ff8 and Installer,ff8> <outdir> [E|F]
 
 Application: <outdir>/!Monkey, ready to copy to a hard disc or into an emulator's HostFS
 (filetypes are given the ",xxx" filename suffixes that HostFS and most transfer tools use).
@@ -23,14 +23,14 @@ DISPLAYS = ('4:3', '5:4', 'Letterbox', '13')
 
 def run_file(display='4:3'):
     """The application's !Run (an Obey file)."""
-    return ('| Monkey Island for the A3020, running on ScarmVM. F5 = save/load menu, Ctrl-Q quits.\n'
+    return ('| Monkey Island for the A3020, running on ScarmmVM. F5 = save/load menu, Ctrl-Q quits.\n'
             '| Screen on VGA monitors and LCDs: 4:3 fills the screen; 5:4 is the right shape on\n'
             '| 1280x1024 panels; Letterbox doubles every line; 13 uses mode 13 (TV monitors always do).\n'
-            f'Set ScarmVM$Display {display}\n'
+            f'Set ScarmmVM$Display {display}\n'
             'Set Monkey$Dir <Obey$Dir>\n'
             'WimpSlot -min 2500K -max 2500K\n'
-            'Run <Monkey$Dir>.scarmvm <Monkey$Dir>.Data %*0\n').encode()
-INSTALL = (b'| Install Monkey Island (ScarmVM) onto the hard disc. Optional argument: destination.\n'
+            'Run <Monkey$Dir>.scarmmvm <Monkey$Dir>.Data %*0\n').encode()
+INSTALL = (b'| Install Monkey Island (ScarmmVM) onto the hard disc. Optional argument: destination.\n'
            b'WimpSlot -min 600K -max 600K\n'
            b'Run <Obey$Dir>.Installer %*0\n')
 
@@ -38,7 +38,7 @@ INSTALL = (b'| Install Monkey Island (ScarmVM) onto the hard disc. Optional argu
 def app_items(datadir, enginedir, display='4:3'):
     """Everything inside the application: (path components, bytes, filetype), app files first."""
     def rd(*p): return open(os.path.join(*p), 'rb').read()
-    items = [(['!Run'], run_file(display), 0xFEB), (['scarmvm'], rd(enginedir, 'scarmvm,ff8'), 0xFF8)]
+    items = [(['!Run'], run_file(display), 0xFEB), (['scarmmvm'], rd(enginedir, 'scarmmvm,ff8'), 0xFF8)]
     for name in ('Index', 'Palettes'):
         items.append((['Data', name], rd(datadir, name), 0xFFD))
     for sub in ('Charsets', 'Music'):
