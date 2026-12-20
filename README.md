@@ -1,7 +1,7 @@
-# ScarmmVM-mi1
+# ScarmmVM-MI1
 
 Play **The Secret of Monkey Island** on a 32-bit Acorn (A3020, A3000, A5000…) or in an Acorn
-emulator, using [ScarmmVM](https://github.com/scarmvm/scarmmvm) and **your own Amiga copy of the game**.
+emulator, using [ScarmmVM](https://github.com/ScarmmVM/ScarmmVM) and **your own Amiga copy of the game**.
 
 This tool reads the four Amiga disk images and converts the game for RISC OS. The graphics
 are pre-converted for VIDC, so the ARM250 does as little work as possible. It produces:
@@ -31,7 +31,7 @@ An Amiga with a transfer tool works too. So does any other flux reader that writ
 them from a ScarmmVM release, or build them:
 
 ```sh
-git clone https://github.com/scarmvm/scarmmvm && cd scarmmvm
+git clone https://github.com/ScarmmVM/ScarmmVM scarmmvm && cd scarmmvm
 docker build -t scarmmvm-tc toolchain && ./tc make     # binaries land in build/
 ```
 
@@ -46,7 +46,8 @@ No extra Python packages are needed.
 ## 2. Import the game
 
 ```sh
-git clone https://github.com/scarmvm/scarmmvm-mi1 && cd scarmmvm-mi1
+cd ..     # back to the folder holding scarmmvm
+git clone https://github.com/ScarmmVM/ScarmmVM-MI1 scarmmvm-mi1 && cd scarmmvm-mi1
 python3 import.py --engine ../scarmmvm/build  monkey1.adf monkey2.adf monkey3.adf monkey4.adf
 ```
 
