@@ -17,12 +17,14 @@ from scumm.png import write_indexed
 from acorn import vidc
 
 FIXED_WEIGHT = 0.02
-DEFAULT_LIFT = 3      # black-level compensation strength (0 = none); tune on real hardware
+DEFAULT_LIFT = 0      # black-level compensation (0 = none, true colours). 3 suits Arculator, which shows levels 0-3 as black
 
 def lift(v, a):
     """Raise dark gun levels to compensate for VIDC1's black level: level L -> a + (15-a)*L/15,
     0 stays 0. a=3 matches Arculator's model (levels 0-3 show as black); real monitors vary."""
-    return 0 if v == 0 or a == 0 else min(15, round(a + v * (15 - a) / 15))   # share of the room's pixel count given to each fixed (UI/actor) colour
+    if a == 0:
+        return v
+    return 0 if v == 0 else min(15, round(a + v * (15 - a) / 15))   # share of the room's pixel count given to each fixed (UI/actor) colour
 
 def convert(room, lift_level=DEFAULT_LIFT):
     pix = room.background()

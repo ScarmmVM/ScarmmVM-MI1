@@ -66,6 +66,9 @@ Done: 2 install floppies in out/disks
 
 Options:
 - `--out DIR` writes somewhere other than `out/`.
+- `--lift 3` brightens the darkest colours. Use it for **Arculator**, which shows the darkest
+  colour levels as black (night scenes look almost black without it). Leave it off for a
+  real machine: it costs colour accuracy and makes dark browns look washed out.
 - `--format E` makes 800K double-density floppies (5 disks) for machines whose drive
   can't read 1.6 MB HD disks. The A3020, A4000 and A5000 read HD disks. The A3000 and the
   A300/A400 series need E format.
@@ -76,12 +79,13 @@ Then follow **3a** for an emulator or **3b** for a real machine.
 
 Most emulators share a folder on your computer with RISC OS through **HostFS**.
 
-1. Copy the whole `out/!Monkey` folder into the emulator's HostFS folder. For Arculator,
+1. For Arculator, import with `--lift 3` (see section 2); other emulators may not need it.
+2. Copy the whole `out/!Monkey` folder into the emulator's HostFS folder. For Arculator,
    that's the `hostfs` folder next to the program. Keep the `,feb` and `,ff8` endings on the
    file names: HostFS uses them as RISC OS filetypes.
-2. Set up the emulated machine with an ARM250 or faster CPU, **4 MB RAM** and RISC OS 3.1x.
+3. Set up the emulated machine with an ARM250 or faster CPU, **4 MB RAM** and RISC OS 3.1x.
    For Arculator, pick the A3020 or A5000 preset, or set the memory to 4 MB.
-3. In RISC OS, click the HostFS icon on the icon bar and double-click `!Monkey`.
+4. In RISC OS, click the HostFS icon on the icon bar and double-click `!Monkey`.
 
 You need a RISC OS ROM image for the emulator. Use one dumped from your own machine.
 
@@ -152,9 +156,12 @@ ScummVM, that check is skipped.
   floppy are the usual cause, so try reading it again.
 - **No sound / sound stutters**: `*Set ScarmVM$NoSound 1` before running turns sound off.
   Please report it.
-- **Colours look too dark or washed out**: VIDC's 256-colour mode can't show the Amiga
-  palette exactly. Each room is fitted to the best 16 base colours at import time. The
-  fitting is being tuned; feedback from real monitors is very welcome.
+- **Colours look too dark or washed out**: dark scenes nearly black means the display
+  crushes the darkest levels (Arculator does): import again with `--lift 3`. Washed-out
+  browns mean the lift is on but not needed: import without it. VIDC's 256-colour mode can't
+  show every Amiga palette exactly; each room is fitted to the best 16 base colours, and about
+  94% of pixels come out exact. `python3 tools/compare.py <extracted dir> <out> bar` shows
+  the Amiga and A3020 colours of a room side by side.
 
 ## For developers
 
@@ -165,6 +172,7 @@ ScummVM, that check is skipped.
 | `scumm/v4.py` | reader for SCUMM v4 data: index, rooms, objects, costumes, scripts |
 | `scumm/disasm.py`, `disasm.py` | script disassembler (`disasm.py stats`, `room N`, `global N`) |
 | `mkrooms.py`, `acorn/vidc.py` | room conversion and the VIDC palette fitting |
+| `compare.py` | Amiga vs A3020 colour comparison images for rooms, at chosen lifts |
 | `mkdata.py` | builds the engine's `Data` directory |
 | `mkinstall.py` | builds `!Monkey` and the install floppies |
 | `acorn/adfs.py`, `acorn/adfs_read.py` | ADFS E/F (new map) floppy image writer and an independent reader that checks it |

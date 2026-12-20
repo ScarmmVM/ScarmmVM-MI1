@@ -7,6 +7,8 @@
             (a ScarmVM release, or the build/ folder of a scarmvm checkout)
   --out     where to write everything (default: ./out)
   --format  F = 1.6 MB HD install floppies (default), E = 800K DD floppies
+  --lift N  brighten dark colours (N = 0-3). Default 0 = true colours, for real machines;
+            use 3 for Arculator, which shows the darkest colour levels as black
 
 The disk images may be given in any order; each is recognised by its contents.
 Writes:
@@ -71,7 +73,8 @@ def main():
     ap.add_argument('--engine', required=True, help='folder with scarmvm,ff8 and Installer,ff8')
     ap.add_argument('--out', default='out')
     ap.add_argument('--format', choices=['F', 'E'], default='F')
-    ap.add_argument('--lift', type=int, default=None, help=argparse.SUPPRESS)
+    ap.add_argument('--lift', type=int, default=None, choices=range(4),
+                    help='brighten dark colours for Arculator, which shows the darkest levels as black (3 suits it); default 0 = true colours, for real hardware')
     a = ap.parse_args()
     for f in ('scarmvm,ff8', 'Installer,ff8'):
         if not os.path.exists(os.path.join(a.engine, f)):
