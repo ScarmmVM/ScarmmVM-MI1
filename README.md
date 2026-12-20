@@ -71,6 +71,11 @@ Done: 2 install floppies in out/disks
 
 Options:
 - `--out DIR` writes somewhere other than `out/`.
+- `--display 5:4` sets the screen shape for a VGA monitor or LCD: `4:3` (the default),
+  `5:4` for 1280×1024 LCDs, `Letterbox`, or `13` for plain mode 13. It only matters on
+  VGA monitors and LCDs (a TV-resolution monitor always gets mode 13), and you can change it
+  later in `!Monkey.!Run` (`Set ScarmmVM$Display 5:4`).
+- `--jumps` adds start-point shortcuts for testing (see section 4).
 - `--lift 3` brightens the darkest colours. Use it for **Arculator**, which shows the darkest
   colour levels as black (night scenes look almost black without it). Leave it off for a
   real machine: it costs colour accuracy and makes dark browns look washed out.
@@ -183,6 +188,10 @@ ScummVM, that check is skipped.
 
 ## Troubleshooting
 
+- **The picture is squashed, stretched or doesn't fill the screen** on a VGA monitor or LCD:
+  change `ScarmmVM$Display` in `!Monkey.!Run` (Shift-double-click `!Monkey`, then open
+  `!Run` in a text editor): `4:3` for 4:3 screens, `5:4` for 1280×1024 LCDs. The monitor
+  should report 640×480 at 60 Hz; if it says 640×350, the line is set to `13`.
 - **"Application needs at least 2500K"** or "No room": quit other applications, or
   shrink the RAM disc and font cache in the Task Manager. The game needs 4 MB in total.
 - **The importer says a file is missing, or doesn't recognise a disk**: check that the
